@@ -23,9 +23,9 @@ from utils.plot import plot_metric_vs_epoch, plot_calibration_diagrams
 
 run_numbers = [1]#,2,3]
 
-models = {'ResNets': ['resnet18']#,'resnet34'],
-        #   'DenseNets': ['densenet121']
-        # 'ViTs': ['vit_base_patch16_224']# ['vit_tiny_patch16_224','vit_small_patch16_224']
+models = {'ResNets': ['resnet18','resnet34'],
+          'DenseNets': ['densenet121'],
+          'ViTs': ['vit_base_patch16_224']# ['vit_tiny_patch16_224','vit_small_patch16_224']
           }
 
 pretrained_flags = {#'pretrained':True,
@@ -33,13 +33,13 @@ pretrained_flags = {#'pretrained':True,
                     }
 
 datasets = ['TinyImageNet'] #['CIFAR100','TinyImageNet']
-n_classes_ratios = [0.1] # [1.0, 0.8, 0.5, 0.3, 0.1]
+n_classes_ratios = [1.0, 0.8, 0.5, 0.3, 0.1]
 batch_size = 128
-num_workers = 2  # number of threads for loading the dataloaders (trainloader and testloader)
+num_workers = 2
 
 augmentations = ['mixup','cutmix','RandAugment','trivialaugment']
 
-n_epochs = 2
+n_epochs = 500
 
 flat_epochs = math.floor(n_epochs * 0.2)
 
@@ -51,7 +51,7 @@ n_bins_classwise_ece = 100
 gamma_skce_unbiased_linear = 1.0
 gamma_skce_unbiased_quadratic = 1.0
 
-font_path = '/home/CAMPUS/d23125656/fonts/TIMES.TTF' # font for plots
+font_path = '/fonts/TIMES.TTF' # font for plots
 
 if __name__ == '__main__':
     for run_number in run_numbers:
